@@ -45,7 +45,7 @@
 | 단위 | 상태 | 브랜치 | PR | 인계 파일 | 시작 | 끝 |
 |---|---|---|---|---|---|---|
 | U0 계획 문서 | ✅ | `main` | — | — | 12-21 | 12-21 16:38 |
-| U1 로컬 DB·Auth | ✅ | `unit/U1-local-db` | (PR) | [U1](handoff/U1.md) | 12-21 16:40 | 12-21 16:45 |
+| U1 로컬 DB·Auth | ✅ | `unit/U1-local-db` | [#1](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/1) | [U1](handoff/U1.md) | 12-21 16:40 | 12-21 16:45 |
 | U3 AI 모듈 | ⬜ | | | | | |
 | U2 백엔드 뼈대 | ⬜ | | | | | |
 | U4 분석 API | ⬜ | | | | | |
