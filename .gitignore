@@ -16,3 +16,10 @@ venv/
 
 # Node
 node_modules/
+!.env.example
+
+# Build
+front/dist/
+
+# Local tool cache
+.serena/
