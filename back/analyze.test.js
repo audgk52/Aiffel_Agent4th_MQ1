@@ -62,5 +62,6 @@ test('buildPrompt: 한국 날짜·요일·시각과 기한 원문, 안전 규칙
   assert.match(p, /2026-12-21 \(월요일\) 16:30/);
   assert.match(p, /"금요일까지"/);
   assert.match(p, /락스/);
+  assert.match(p, /어디\(가구·구역\) \+ 무엇/);
   assert.match(p, /가구마다 따로/);
 });
