@@ -48,7 +48,7 @@
 | U1 로컬 DB·Auth | ✅ | `unit/U1-local-db` | [#1](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/1) | [U1](handoff/U1.md) | 12-21 16:40 | 12-21 16:45 |
 | U3 AI 모듈 | ✅ | `unit/U3-ai-module` | [#2](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/2) | [U3](handoff/U3.md) | 12-21 16:40 | 12-21 16:52 |
 | U2 백엔드 뼈대 | ✅ | `unit/U2-backend-skeleton` | [#3](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/3) | [U2](handoff/U2.md) | 12-21 17:20 | 12-21 17:21 |
-| U4 분석 API | ⬜ | | | | | |
+| U4 분석 API | ✅ | `unit/U4-analyze-api` | (PR) | [U4](handoff/U4.md) | 12-21 17:28 | 12-21 17:31 |
 | U5 프론트+로그인 | ⬜ | | | | | |
 | U5.5 첫 배포 | ⬜ | | | | | |
 | U6 사진·기한 입력 | ⬜ | | | | | |
