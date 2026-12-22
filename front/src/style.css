@@ -83,7 +83,7 @@ p { margin: 0; overflow-wrap: anywhere; }
 .edit { flex: 1; min-width: 0; padding: 14px; border: 1px solid #2f6fed; border-radius: 8px; background: #fff; }
 .edit input { width: 100%; }
 /* iOS 기본 모양의 날짜 칸은 width를 넘어 카드 밖으로 나간다 */
-.edit input[type='date'] { -webkit-appearance: none; appearance: none; min-width: 0; min-height: 46px; background: #fff; color: inherit; }
+.edit input[type='date'] { -webkit-appearance: none; appearance: none; min-width: 0; min-height: 46px; background: #e9e9e9; color: inherit; }
 .edit input::-webkit-date-and-time-value { text-align: left; }
 .edit .bar { justify-content: flex-start; gap: 8px; }
 .edit .primary { padding: 12px 24px; }
