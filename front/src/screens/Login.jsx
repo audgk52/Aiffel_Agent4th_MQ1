@@ -19,7 +19,7 @@ function message(error) {
   }
 }
 
-export default function Login() {
+export default function Login({ notice }) {
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -51,6 +51,7 @@ export default function Login() {
   return (
     <main className="screen">
       <h1>청소 도우미</h1>
+      {notice && <p className="error" role="alert">{notice}</p>}
       <form onSubmit={submit} noValidate>
         <label>
           이메일
