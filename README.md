@@ -92,10 +92,11 @@
 │   ├── 4_FINAL_CHECKLIST.md # 최종 점검 목록과 결과
 │   ├── handoff/            # 작업 단위별 인계 기록
 │   └── screenshots/        # README에 쓰는 화면 캡처
+├── retrospective.md        # 회고록
 └── README.md
 ```
 
-주요 문서: [PRD](docs/1_PRD.md) · [기술 명세](docs/2_TECH_SPEC.md) · [작업 단위](docs/3_WORK_UNITS.md) · [최종 점검 결과](docs/4_FINAL_CHECKLIST.md#7-점검-결과-기록)
+주요 문서: [PRD](docs/1_PRD.md) · [기술 명세](docs/2_TECH_SPEC.md) · [작업 단위](docs/3_WORK_UNITS.md) · [최종 점검 결과](docs/4_FINAL_CHECKLIST.md#7-점검-결과-기록) · [회고록](retrospective.md)
 
 # 5. 로컬 실행
 준비물: Node.js 22 이상, Docker Desktop(실행 중), [Supabase CLI](https://supabase.com/docs/guides/local-development)
