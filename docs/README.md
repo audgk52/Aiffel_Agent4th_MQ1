@@ -56,7 +56,7 @@
 | U7b 편집 | ✅ | `unit/U7b-checklist-edit` | [#11](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/11) | [U7b](handoff/U7b.md) | 12-22 18:32 | 12-22 18:34 |
 | U8 PWA·로컬 실전 | ⚠️ | `unit/U8-pwa` | [#12](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/12) | [U8](handoff/U8.md) | 12-22 18:41 | 12-22 19:35 |
 | U9 최종 배포 | ⚠️ | `unit/U9-final-deploy` | [#13](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/13) | [U9](handoff/U9.md) | 12-22 19:36 | 12-22 19:57 |
-| U11 최종 점검 | ⚠️ | `unit/U11-final-check` | [#14](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/14) | [U11](handoff/U11.md) | 12-22 20:01 | 12-22 20:22 |
+| U11 최종 점검 | ✅ | `unit/U11-final-check` | [#14](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/14) | [U11](handoff/U11.md) | 12-22 20:01 | 12-22 20:22 |
 
 - 배포 주소: https://aiffel-cleaning-app.onrender.com
 - 저장소: https://github.com/audgk52/Aiffel_Agent4th_MQ1
