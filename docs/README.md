@@ -50,7 +50,7 @@
 | U2 백엔드 뼈대 | ✅ | `unit/U2-backend-skeleton` | [#3](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/3) | [U2](handoff/U2.md) | 12-21 17:20 | 12-21 17:21 |
 | U4 분석 API | ✅ | `unit/U4-analyze-api` | [#4](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/4) | [U4](handoff/U4.md) | 12-21 17:28 | 12-21 17:31 |
 | U5 프론트+로그인 | ✅ | `unit/U5-front-login` | [#5](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/5) | [U5](handoff/U5.md) | 12-21 17:49 | 12-21 17:52 |
-| U5.5 첫 배포 | ⚠️ | `unit/U5.5-first-deploy` | [#6](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/6) | [U5.5](handoff/U5.5.md) | 12-22 14:07 | 12-22 14:15 |
+| U5.5 첫 배포 | ✅ | `unit/U5.5-first-deploy` | [#6](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/6) | [U5.5](handoff/U5.5.md) | 12-22 14:07 | 12-22 14:15 |
 | U6 사진·기한 입력 | ⬜ | | | | | |
 | U7a 보기·체크·포인트 | ⬜ | | | | | |
 | U7b 편집 | ⬜ | | | | | |
