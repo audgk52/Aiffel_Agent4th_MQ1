@@ -34,5 +34,5 @@ cd ../back && npm run dev     # back/.env에 MOCK_AI=1 → http://localhost:3000
 ## 다음 단위에 넘길 것 / 주의
 - **U7b**: `Checklist.jsx`의 `data.items`는 `due_date`, `position` 순으로 받아 온 배열. 날짜 수정·항목 추가 뒤에는 다시 정렬하거나 `refresh()`를 부를 것. 추가에 필요한 `position`은 지금 select에 없음
 - **U7b**: 완료한 항목을 삭제하면 `data.points`도 10 줄여야 함
-- `docs/README.md` §2 표의 U6 행이 진행 현황 내용으로 잘못 덮여 있음 (U6에서 생김). 이번에는 고치지 않음
+- `docs/README.md` §2 표의 U6 행이 진행 현황 내용으로 잘못 덮여 있던 것을 원래 내용으로 복구함 (U6에서 생긴 오류)
 - 실제 Claude 호출: 이번 단위 0회 (누적 4회 / 100회)
