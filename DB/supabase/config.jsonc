@@ -494,5 +494,20 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+  // 클라우드(cleaning-app) 전용 값. `supabase config push --workdir DB` 때만 위 값을 덮어쓴다.
+  // 로컬 실행에는 영향 없음. 계획에 없는 항목(mfa, pooler, vector 등)은 클라우드 기본값을 그대로 둔다.
+  "remotes": {
+    "production": {
+      "project_id": "afmqrdgwjduaitshhupa",
+      "auth": {
+        "site_url": "https://aiffel-cleaning-app.onrender.com",
+        "additional_redirect_urls": ["https://aiffel-cleaning-app.onrender.com", "http://localhost:5173", "http://localhost:3000"],
+        "email": { "max_frequency": "1m0s", "otp_length": 8 },
+        "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
+      },
+      "db": { "pooler": { "default_pool_size": 15, "max_client_conn": 200 } },
+      "storage": { "vector": { "enabled": false } }
+    }
   }
 }
