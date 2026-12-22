@@ -12,6 +12,7 @@ const Result = z.object({
   usable: z.boolean(),
   reason: z.string(),
   deadline_date: z.string(),
+  plan: z.string(), // 항목보다 먼저 쓰게 해서 시간을 미리 계산하게 한다. 화면에 보이거나 저장하지 않는다.
   summary: z.string(),
   items: z.array(z.object({
     title: z.string(),
@@ -64,7 +65,8 @@ export function buildPrompt({ deadline, spaceType, now }) {
 1. 사진이 청소할 실내 공간이 아니거나 기한을 해석할 수 없으면 usable=false, reason에 이유를 한국어 한 문장으로 쓰고 items는 비웁니다.
 2. 기한을 실제 날짜로 바꿔 deadline_date(YYYY-MM-DD)에 씁니다. 오늘(${today})보다 앞설 수 없고 최대 ${MAX_DAYS}일 뒤까지입니다.
 3. 사진에 보이는 어지러운 것(옷 더미, 컵과 병, 택배 상자, 책과 서류, 케이블, 정리 안 된 침구 등)을 찾아 청소 항목으로 나눕니다. 서랍, 옷장 속, 침대 밑처럼 보이지 않는 곳은 추측하지 않습니다.
-4. summary에 방 상태를 한 줄로 요약합니다.
+4. items를 쓰기 전에 plan에 계획을 3~5문장으로 짧게 적습니다: 기한까지 남은 시간, 효과가 큰 일과 각각 평소 걸리는 시간(사진에 보이는 양을 보고 추정), 남은 시간 안에 할 일과 뺄 일(기한이 여러 날이면 날짜별로 나눌 일). items는 이 계획대로 씁니다.
+5. summary에 방 상태를 한 줄로 요약합니다.
 
 항목 순서 (배열 순서가 작업 순서입니다):
 1. 쓰레기: 포장재, 비닐, 빈 병, 종이 쓰레기를 모아 버리기
@@ -86,7 +88,7 @@ export function buildPrompt({ deadline, spaceType, now }) {
 - 항목 수만 줄입니다. 항목마다 minutes와 이름의 구체성은 기한이 넉넉할 때와 똑같이 씁니다.
 - minutes는 보통 사람이 서두르지 않고 실제로 걸리는 시간입니다. 기한에 맞추려고 줄이지 않습니다.
 - 끝냈을 때 방의 어지러움이 가장 크게 줄어드는 일(큰 더미, 물건이 많이 쌓인 가구)부터 고릅니다. 컵 하나 옮기기처럼 자잘한 일은 뺍니다.
-- 고른 항목의 minutes 합이 남은 시간을 넘으면 항목을 합치거나 시간을 줄이지 말고, 효과가 작은 항목부터 통째로 뺍니다. 치우지 못하는 가구가 있어도 됩니다.
+- 효과가 가장 큰 일부터 하나씩 넣고, 다음 항목을 넣으면 남은 시간을 넘을 때 멈춥니다. 항목을 합치거나 시간을 줄여서 더 넣지 않습니다. 시간이 조금 남거나 치우지 못하는 가구가 있어도 됩니다.
 - 고른 항목은 위의 작업 순서대로 배열합니다.
 
 항목 규칙:
@@ -118,7 +120,7 @@ export async function analyzeRoom({ images, deadline, spaceType = 'room', now = 
     max_tokens: 16000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    output_config: { format: betaZodOutputFormat(Result) },
+    output_config: { effort: 'medium', format: betaZodOutputFormat(Result) }, // 비교 결과: docs/handoff/U12.md
     messages: [{
       role: 'user',
       content: [
