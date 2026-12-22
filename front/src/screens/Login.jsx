@@ -49,10 +49,14 @@ export default function Login({ notice }) {
   }
 
   return (
-    <main className="screen">
-      <h1>청소 도우미</h1>
+    <main className="screen login">
+      <header className="intro">
+        <span className="mascot"><img src="/mascot/lv1.jpg" alt="" /></span>
+        <h1>클린-업!</h1>
+        <p className="hint">방 사진과 기한만 넣으면 AI가 청소 퀘스트와 순서를 짜 드려요.</p>
+      </header>
       {notice && <p className="error" role="alert">{notice}</p>}
-      <form onSubmit={submit} noValidate>
+      <form className="card" onSubmit={submit} noValidate>
         <label>
           이메일
           <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />

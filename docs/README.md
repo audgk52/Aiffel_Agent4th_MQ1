@@ -58,6 +58,7 @@
 | U9 최종 배포 | ⚠️ | `unit/U9-final-deploy` | [#13](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/13) | [U9](handoff/U9.md) | 12-22 19:36 | 12-22 19:57 |
 | U11 최종 점검 | ✅ | `unit/U11-final-check` | [#14](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/14) | [U11](handoff/U11.md) | 12-22 20:01 | 12-22 20:22 |
 | U12 분석 비용 줄이기 | ⚠️ | `unit/U12-ai-cost` | [#15](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/15) | [U12](handoff/U12.md) | 12-22 20:26 | 12-22 20:35 |
+| U13 화면 리디자인 | ⚠️ | `unit/U13-front-design` | [#16](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/16) | [U13](handoff/U13.md) | 12-22 20:53 | 12-22 21:30 |
 
 - 배포 주소: https://aiffel-cleaning-app.onrender.com
 - 저장소: https://github.com/audgk52/Aiffel_Agent4th_MQ1
