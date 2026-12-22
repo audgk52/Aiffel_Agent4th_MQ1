@@ -86,3 +86,4 @@ p { margin: 0; overflow-wrap: anywhere; }
 .edit .primary { padding: 12px 24px; }
 .edit .danger { margin-left: auto; color: #d93025; }
 .add { padding: 14px; border: 1px dashed #2f6fed; border-radius: 8px; background: none; color: #2f6fed; }
+.link:disabled, .add:disabled { opacity: 0.4; cursor: default; }

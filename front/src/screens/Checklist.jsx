@@ -50,7 +50,7 @@ export default function Checklist({ id, onBack }) {
   const [data, setData] = useState(null); // null = 불러오는 중
   const [failed, setFailed] = useState(false);
   const [error, setError] = useState('');
-  const [editing, setEditing] = useState(null); // 수정 중인 항목 id, 'new' = 추가 중
+  const [editing, setEditing] = useState(null); // 수정 중인 항목 id, 'new' = 추가 중. 폼이 열려 있으면 다른 폼을 못 열게 해 입력을 지킨다
   const [busy, setBusy] = useState(false); // 수정·추가·삭제 저장 중
   const saving = useRef(new Set()); // 저장 중인 항목 id. 연타로 요청 순서가 뒤바뀌지 않게 막는다
 
@@ -165,7 +165,7 @@ export default function Checklist({ id, onBack }) {
                       <span>{it.title}</span>
                       <span className="hint">{it.minutes}분</span>
                     </label>
-                    <button className="link" disabled={busy} aria-label={`${it.title} 수정`} onClick={() => setEditing(it.id)}>수정</button>
+                    <button className="link" disabled={editing !== null} aria-label={`${it.title} 수정`} onClick={() => setEditing(it.id)}>수정</button>
                   </>
                 )}
               </li>
@@ -175,7 +175,7 @@ export default function Checklist({ id, onBack }) {
       ))}
       {data && (editing === 'new'
         ? <ItemForm busy={busy} onSave={add} onCancel={() => setEditing(null)} />
-        : <button className="add" disabled={busy} onClick={() => setEditing('new')}>+ 항목 추가</button>)}
+        : <button className="add" disabled={editing !== null} onClick={() => setEditing('new')}>+ 항목 추가</button>)}
       {error && <p className="error toast" role="alert">{error}</p>}
     </main>
   );
