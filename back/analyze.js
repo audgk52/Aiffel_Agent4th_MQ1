@@ -118,7 +118,7 @@ export async function analyzeRoom({ images, deadline, spaceType = 'room', now = 
     max_tokens: 16000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    output_config: { format: betaZodOutputFormat(Result) },
+    output_config: { effort: 'medium', format: betaZodOutputFormat(Result) }, // 비교 결과: docs/handoff/U12.md
     messages: [{
       role: 'user',
       content: [
