@@ -28,7 +28,7 @@
 | U4 분석 API | U2 | 기술명세서 §5 계산 규칙, §6 `POST /api/analyze` | PRD §6 F6, 최종 체크리스트 §3.4 |
 | U5 프론트+로그인 | U2 (U4와 동시면 U2) | 기술명세서 §2 스택, §4 폴더 구조, §8.2 로컬 실행, PRD §6 F1 | 최종 체크리스트 §2.1, §2.2 |
 | U5.5 첫 배포 | U4, U5 | 기술명세서 §8.3 MCP·CLI 구분, §8.4 Render, §8.5 Supabase | 최종 체크리스트 §3.1 비밀 키 |
-| U6 사진·기한 입력 | U5.5 | PRD §6 F2, 기술명세서 §6 응답 코드 | 최종 체크리스트 §2.3 |
+| U6 사진·기한 입력 | ✅ | `unit/U6-photo-input` | [#9](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/9) | [U6](handoff/U6.md) | 12-22 14:28 | 12-22 14:31 |
 | U7a 보기·체크·포인트 | U6 | PRD §6 F5, 기술명세서 §5 계산 규칙 | 최종 체크리스트 §3.3 |
 | U7b 편집 | U7a | PRD §6 F4, 기술명세서 §5 (항목 제약 조건) | 최종 체크리스트 §2.4, §3.6 XSS |
 | U8 PWA·로컬 실전 | U7b | PRD §7 비기능, 기술명세서 §4 (`public/`), §8.2 휴대폰 테스트 | PRD §8 AI가 틀리기 쉬운 것 |
@@ -51,7 +51,7 @@
 | U4 분석 API | ✅ | `unit/U4-analyze-api` | [#4](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/4) | [U4](handoff/U4.md) | 12-21 17:28 | 12-21 17:31 |
 | U5 프론트+로그인 | ✅ | `unit/U5-front-login` | [#5](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/5) | [U5](handoff/U5.md) | 12-21 17:49 | 12-21 17:52 |
 | U5.5 첫 배포 | ✅ | `unit/U5.5-first-deploy` | [#6](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/6) | [U5.5](handoff/U5.5.md) | 12-22 14:07 | 12-22 14:15 |
-| U6 사진·기한 입력 | 🔄 | `unit/U6-photo-input` | | | 12-22 14:28 | |
+| U6 사진·기한 입력 | ✅ | `unit/U6-photo-input` | [#9](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/9) | [U6](handoff/U6.md) | 12-22 14:28 | 12-22 14:31 |
 | U7a 보기·체크·포인트 | ⬜ | | | | | |
 | U7b 편집 | ⬜ | | | | | |
 | U8 PWA·로컬 실전 | ⬜ | | | | | |
