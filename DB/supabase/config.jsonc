@@ -502,7 +502,7 @@
       "project_id": "afmqrdgwjduaitshhupa",
       "auth": {
         "site_url": "https://aiffel-cleaning-app.onrender.com",
-        "additional_redirect_urls": ["https://aiffel-cleaning-app.onrender.com", "http://localhost:5173", "http://localhost:3000"],
+        "additional_redirect_urls": ["https://aiffel-cleaning-app.onrender.com"],
         "email": { "max_frequency": "1m0s", "otp_length": 8 },
         "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
       },
