@@ -31,15 +31,16 @@ export default function App() {
   if (!session) return <Login notice={expired ? '로그인이 만료됐어요. 다시 로그인해 주세요.' : ''} />;
 
   const goHome = () => setView(HOME);
+  const openChecklist = (id) => setView({ name: 'checklist', id });
   if (view.name === 'new') {
     return (
       <NewChecklist
         onBack={goHome}
-        onCreated={(id) => setView({ name: 'checklist', id })}
+        onCreated={openChecklist}
         onExpired={handleExpired}
       />
     );
   }
   if (view.name === 'checklist') return <Checklist id={view.id} onBack={goHome} />;
-  return <Home onNew={() => setView({ name: 'new' })} />;
+  return <Home onNew={() => setView({ name: 'new' })} onOpen={openChecklist} />;
 }
