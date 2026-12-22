@@ -70,11 +70,19 @@ h2 { font-size: 1.05rem; margin: 8px 0; }
 p { margin: 0; overflow-wrap: anywhere; }
 .points { padding: 14px; border-radius: 8px; background: #e8f0fe; }
 .cards, .items { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.cards button, .items label { width: 100%; padding: 14px; border: 1px solid #ccd0d5; border-radius: 8px; background: #fff; color: inherit; }
+.cards button, .items li > label { width: 100%; padding: 14px; border: 1px solid #ccd0d5; border-radius: 8px; background: #fff; color: inherit; }
 .cards button { display: flex; flex-direction: column; gap: 6px; text-align: left; overflow-wrap: anywhere; }
-.items label { flex-direction: row; align-items: center; gap: 12px; font-size: 1rem; cursor: pointer; }
-.items input { width: 22px; height: 22px; margin: 0; flex: none; }
+.items li { display: flex; align-items: center; }
+.items li > label { flex: 1; min-width: 0; flex-direction: row; align-items: center; gap: 12px; font-size: 1rem; cursor: pointer; }
+.items li > label input { width: 22px; height: 22px; margin: 0; flex: none; }
 .items span { overflow-wrap: anywhere; }
 .items .hint { margin-left: auto; flex: none; }
 .items .done span:first-of-type { text-decoration: line-through; color: #666; }
 .toast { position: sticky; bottom: 16px; padding: 12px; border: 1px solid #d93025; border-radius: 8px; background: #fff; }
+.items .link { flex: none; padding: 12px 4px 12px 12px; }
+.edit { flex: 1; min-width: 0; padding: 14px; border: 1px solid #2f6fed; border-radius: 8px; background: #fff; }
+.edit input { width: 100%; }
+.edit .bar { justify-content: flex-start; gap: 8px; }
+.edit .primary { padding: 12px 24px; }
+.edit .danger { margin-left: auto; color: #d93025; }
+.add { padding: 14px; border: 1px dashed #2f6fed; border-radius: 8px; background: none; color: #2f6fed; }
