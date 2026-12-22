@@ -69,3 +69,18 @@ end $$;
 select unnest(string_to_array(current_setting('test.result'), ' | ')) as result;
 rollback;
 ```
+
+## 클라우드 (배포)
+- 앱: https://aiffel-cleaning-app.onrender.com (Render 서비스 `srv-dcl0b3rl550s73ft61d0`, Free, Singapore)
+- Supabase 프로젝트 `cleaning-app`: ref `afmqrdgwjduaitshhupa`, 서울(`ap-northeast-2`)
+- **코드 배포**: `main`에 merge되면 Render가 자동으로 빌드·배포한다.
+- **마이그레이션**: `migrations/`에 새 파일을 만들고 로컬에서 확인한 뒤 Supabase MCP `apply_migration`으로 적용한다.
+- **Auth 설정**: `config.jsonc`의 `remotes.production`이 클라우드 전용 값(Render 주소 등)이다. 위쪽 로컬 값은 바꾸지 않는다.
+
+```bash
+supabase link --project-ref afmqrdgwjduaitshhupa --workdir DB   # 작업 폴더마다 처음 한 번
+supabase config diff --workdir DB                               # 바뀔 값 확인
+supabase config push --workdir DB
+curl -s https://afmqrdgwjduaitshhupa.supabase.co/auth/v1/settings -H "apikey: <공개 키>"   # 실제 적용 확인
+```
+- `config diff`가 0건이어도 Auth 서버가 설정을 다시 읽지 않았을 수 있다. 마지막 명령에서 `mailer_autoconfirm`이 `true`인지 확인한다. `false`이면 리디렉션 목록을 잠시 바꿔 push하고, 되돌려 다시 push한다.
