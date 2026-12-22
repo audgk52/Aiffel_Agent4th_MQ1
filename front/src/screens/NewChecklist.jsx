@@ -87,53 +87,58 @@ export default function NewChecklist({ onBack, onCreated, onExpired }) {
         <button className="link" type="button" onClick={onBack} disabled={!!busy}>취소</button>
       </header>
       <form onSubmit={submit} noValidate>
-        <p className="hint">방 모서리에서 대각선 방향으로, 불을 켜고 3~5장 찍어 주세요.</p>
-        {photos.length > 0 && (
-          <ul className="thumbs">
-            {photos.map((src, i) => (
-              <li key={i}>
-                <img src={src} alt={`방 사진 ${i + 1}`} />
-                <button
-                  type="button"
-                  aria-label={`방 사진 ${i + 1} 빼기`}
-                  disabled={!!busy}
-                  onClick={() => { setPhotos(photos.filter((_, j) => j !== i)); setError(''); }}
-                >
-                  ×
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {photos.length < MAX_PHOTOS && (
-          <label className="pick">
-            {busy === 'photos' ? '사진을 준비하고 있어요…' : `사진 고르기 (${photos.length}/${MAX_PHOTOS})`}
-            <input type="file" accept="image/*" multiple disabled={!!busy} onChange={addPhotos} />
-          </label>
-        )}
-        <label>
-          언제까지 청소할까요?
-          <input
-            type="text"
-            maxLength={100}
-            placeholder="예: 금요일까지"
-            value={deadline}
-            disabled={busy === 'analyze'}
-            onChange={(e) => changeDeadline(e.target.value)}
-          />
-        </label>
-        <div className="chips">
-          {QUICK.map((q) => (
-            <button key={q} type="button" disabled={busy === 'analyze'} onClick={() => changeDeadline(`${q} 안에`)}>{q}</button>
-          ))}
-        </div>
-        {error && <p className="error" role="alert">{error}</p>}
-        {busy === 'analyze' && (
-          <div role="status">
-            <progress aria-label="분석 중" />
-            <p className="hint">사진을 살펴보고 청소 순서를 정하고 있어요. 1분쯤 걸릴 수 있어요.</p>
+        <p className="tip">방 모서리에서 대각선 방향으로, 불을 켜고 3~5장 찍어 주세요. 사진은 분석에만 쓰고 저장하지 않아요.</p>
+        {busy === 'analyze' ? (
+          <div className="card scan" role="status">
+            <span className="mascot"><img src="/mascot/scan.jpg" alt="" /></span>
+            <p className="scanning" lang="en">ROOM SCANNING...</p>
+            <strong>방을 살펴보고 청소 퀘스트를 짜고 있어요</strong>
+            <p className="hint">보통 10초 안팎이면 끝나요.</p>
+            <div className="meter" aria-hidden="true"><div /></div>
           </div>
+        ) : (
+          <>
+            {photos.length > 0 && (
+              <ul className="thumbs">
+                {photos.map((src, i) => (
+                  <li key={i}>
+                    <img src={src} alt={`방 사진 ${i + 1}`} />
+                    <button
+                      type="button"
+                      aria-label={`방 사진 ${i + 1} 빼기`}
+                      disabled={!!busy}
+                      onClick={() => { setPhotos(photos.filter((_, j) => j !== i)); setError(''); }}
+                    >
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {photos.length < MAX_PHOTOS && (
+              <label className="pick">
+                {busy === 'photos' ? '사진을 준비하고 있어요…' : `+ 사진 고르기 (${photos.length}/${MAX_PHOTOS})`}
+                <input type="file" accept="image/*" multiple disabled={!!busy} onChange={addPhotos} />
+              </label>
+            )}
+            <label>
+              언제까지 청소할까요?
+              <input
+                type="text"
+                maxLength={100}
+                placeholder="예: 금요일까지"
+                value={deadline}
+                onChange={(e) => changeDeadline(e.target.value)}
+              />
+            </label>
+            <div className="chips">
+              {QUICK.map((q) => (
+                <button key={q} type="button" aria-pressed={deadline === `${q} 안에`} onClick={() => changeDeadline(`${q} 안에`)}>{q}</button>
+              ))}
+            </div>
+          </>
         )}
+        {error && <p className="error" role="alert">{error}</p>}
         <button className="primary" type="submit" disabled={!!busy}>
           {busy === 'analyze' ? '만드는 중…' : '체크리스트 만들기'}
         </button>
