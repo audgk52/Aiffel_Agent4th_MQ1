@@ -54,7 +54,7 @@
 | U6 사진·기한 입력 | ✅ | `unit/U6-photo-input` | [#9](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/9) | [U6](handoff/U6.md) | 12-22 14:28 | 12-22 14:31 |
 | U7a 보기·체크·포인트 | ✅ | `unit/U7a-checklist-view` | [#10](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/10) | [U7a](handoff/U7a.md) | 12-22 14:36 | 12-22 14:38 |
 | U7b 편집 | ✅ | `unit/U7b-checklist-edit` | [#11](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/11) | [U7b](handoff/U7b.md) | 12-22 18:32 | 12-22 18:34 |
-| U8 PWA·로컬 실전 | ⚠️ | `unit/U8-pwa` | [#12](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/12) | [U8](handoff/U8.md) | 12-22 18:41 | 12-22 18:55 |
+| U8 PWA·로컬 실전 | ⚠️ | `unit/U8-pwa` | [#12](https://github.com/audgk52/Aiffel_Agent4th_MQ1/pull/12) | [U8](handoff/U8.md) | 12-22 18:41 | 12-22 19:35 |
 | U9 최종 배포 | ⬜ | | | | | |
 | U11 최종 점검 | ⬜ | | | | | |
 
